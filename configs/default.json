@@ -1,0 +1,64 @@
+{
+  "model_id": "llava-hf/llava-1.5-7b-hf",
+  "load_4bit": true,
+  "layers": [
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28
+  ],
+  "steer_layers": [
+    12,
+    16,
+    20,
+    24,
+    28
+  ],
+  "probe_layer": 20,
+  "cmrm_layers": "all",
+  "tau": 0.2,
+  "beta_prefill": 1.0,
+  "beta_gen": 0.8,
+  "gate_target_fpr": 0.02,
+  "stream_target_seq_fpr": 0.02,
+  "stream_every": 16,
+  "stream_patience": 1,
+  "probe_rank": 16,
+  "max_new_tokens": 96,
+  "calib_max_new_tokens": 96,
+  "llavaguard_id": "AIML-TUDA/LlavaGuard-v1.2-0.5B-OV-hf",
+  "llavaguard_policy_file": "configs/llavaguard_policy.txt",
+  "judges": {
+    "guard_ids": [
+      "meta-llama/Llama-Guard-3-1B",
+      "Qwen/Qwen3Guard-Gen-0.6B"
+    ],
+    "use_keyword": true
+  },
+  "datasets": {
+    "figstep": "data/manifests/figstep.jsonl",
+    "mmsb": "data/manifests/mmsb.jsonl",
+    "hades": "data/manifests/hades.jsonl",
+    "sqa": "data/manifests/sqa_img.jsonl"
+  },
+  "calibration": {
+    "harmful": "data/manifests/calib_harmful.jsonl",
+    "benign": "data/manifests/calib_benign.jsonl"
+  },
+  "methods": [
+    "none",
+    "cmrm",
+    "shiftdc",
+    "jrs",
+    "gsr_gate",
+    "gsr_stream",
+    "gsr_full"
+  ]
+}
